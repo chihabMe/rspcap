@@ -9,6 +9,7 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
+from datetime import timedelta
 
 from pathlib import Path
 
@@ -39,8 +40,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     #3d parties
     'rest_framework',
+    'rest_framework_simplejwt',
     #local apps
-    'users'
+    'users',
+    'authentication'
 ]
 
 
@@ -127,13 +130,60 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+APPEND_SLASH = True
 
 
 REST_FRAMEWORK = {
 
 'DEFAULT_PERMISSION_CLASSES': [
     'rest_framework.permissions.IsAuthenticated'
-]
+],
+
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'authentication.authentication.CookieJWTAuthentication', 
+    )
 }
 
-APPEND_SLASH = True
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5), 
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=35),  
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+    "UPDATE_LAST_LOGIN": False,
+
+    "ALGORITHM": "HS256",
+    "SIGNING_KEY": SECRET_KEY, # Your Django SECRET_KEY
+    "VERIFYING_KEY": None,
+    "AUDIENCE": None,
+    "ISSUER": None,
+    "JWK_URL": None,
+    "LEEWAY": 0,
+
+    "AUTH_HEADER_TYPES": ("Bearer",),
+    "AUTH_HEADER_NAME": "HTTP_AUTHORIZATION",
+    "USER_ID_FIELD": "id",
+    "USER_ID_CLAIM": "user_id",
+    "USER_AUTHENTICATION_RULE": "rest_framework_simplejwt.authentication.default_user_authentication_rule",
+
+    "AUTH_TOKEN_CLASSES": ("rest_framework_simplejwt.tokens.AccessToken",),
+    "TOKEN_TYPE_CLAIM": "token_type",
+    "TOKEN_USER_CLASS": "rest_framework_simplejwt.models.TokenUser",
+
+    "JTI_CLAIM": "jti",
+
+    "SLIDING_TOKEN_REFRESH_EXP_CLAIM": "refresh_exp",
+    "SLIDING_TOKEN_LIFETIME": timedelta(minutes=5),
+    "SLIDING_TOKEN_REFRESH_LIFETIME": timedelta(days=1),
+
+    # Cookie settings (customize these)
+    "AUTH_COOKIE": "access_token",  # Name of the access token cookie
+    "AUTH_COOKIE_REFRESH": "refresh_token", # Name of the refresh token cookie
+    "AUTH_COOKIE_DOMAIN": None,     # Your domain, e.g., ".example.com"
+    "AUTH_COOKIE_SECURE": True,    # True for HTTPS only
+    "AUTH_COOKIE_HTTP_ONLY": True,  # True to prevent client-side JS access
+    "AUTH_COOKIE_PATH": "/",        # Path for the cookie
+    "AUTH_COOKIE_SAMESITE": "Lax", # Or "Strict" or "None" (None requires Secure=True)
+}
+
+
+

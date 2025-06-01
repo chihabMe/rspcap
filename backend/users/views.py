@@ -11,3 +11,5 @@ User = get_user_model()
 class UserRegistrationView(CreateAPIView):
     queryset = User.objects.all()
     serializer_class = UserRegistrationSerializer
+
+

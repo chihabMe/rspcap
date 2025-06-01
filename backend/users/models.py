@@ -1,9 +1,10 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from core.models import BaseModel
 
 
 
-class User(AbstractUser):
+class User(AbstractUser,BaseModel):
     class UserType(models.TextChoices):
         RESIDENT = 'resident', 'Resident'
         DELIVERY = 'delivery', 'Delivery'
