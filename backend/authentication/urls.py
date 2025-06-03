@@ -5,5 +5,7 @@ app_name = 'auth'
 
 urlpatterns = [
         path("login/",views.LoginView.as_view(),name='login'),
+        path("logout/",views.LogoutView.as_view(),name='logout'),
+        path("refresh/",views.RefreshTokenView.as_view(),name='refresh_token'),
         path("me/",views.MeView.as_view(),name='me')
         ]
