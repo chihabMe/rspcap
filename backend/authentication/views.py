@@ -23,10 +23,7 @@ class LoginView(TokenObtainPairView):
 
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
-        try:
-            serializer.is_valid(raise_exception=True)
-        except Exception as e:
-            return Response(serializer.errors, status=status.HTTP_401_UNAUTHORIZED)
+        serializer.is_valid(raise_exception=True)
 
         access_token = serializer.validated_data.get("access")
         refresh_token = serializer.validated_data.get("refresh")
