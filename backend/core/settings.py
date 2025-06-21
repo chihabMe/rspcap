@@ -43,12 +43,13 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
     'phonenumber_field',
+    'django_filters',
     #local apps
     'users',
     'authentication',
     'lockers',
-    'packages',
-    'transactions',
+    # 'packages',
+    # 'transactions',
 ]
 
 

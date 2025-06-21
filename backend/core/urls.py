@@ -14,8 +14,8 @@ v1 = [
     path('api/v1/users/', include('users.urls',namespace='users')),
     path('api/v1/auth/', include('authentication.urls',namespace='auth')),
     path('api/v1/lockers/', include('lockers.urls',namespace='lockers')), 
-    path('api/v1/packages/', include('packages.urls',namespace='packages')), 
-    path('api/v1/transactions/', include('transactions.urls',namespace='transactions')), 
+    # path('api/v1/packages/', include('packages.urls',namespace='packages')), 
+    # path('api/v1/transactions/', include('transactions.urls',namespace='transactions')), 
         ]
 urlpatterns += v1
 if settings.DEBUG:
