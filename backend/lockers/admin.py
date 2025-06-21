@@ -21,7 +21,7 @@ class LockerStationAdmin(admin.ModelAdmin):
     # Use fieldsets for better organization of fields in the detail view
     fieldsets = (
         (None, {
-            'fields': ('name', 'station_id', 'status', 'description', 'total_compartments')
+            'fields': ('name', 'station_id', 'status',  'total_compartments')
         }),
         ('Timestamps', {
             'fields': ('created_at', 'updated_at'),

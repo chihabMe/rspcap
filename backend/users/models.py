@@ -8,7 +8,7 @@ from core.models import BaseModel
 class User(AbstractUser,BaseModel):
     class UserType(models.TextChoices):
         RESIDENT = 'resident', 'Resident'
-        DELIVERY = 'delivery', 'Delivery'
+        COURIER = 'COURIER', 'Courier'
         ADMIN = 'admin', 'Admin'
 
     user_type = models.CharField(
@@ -40,7 +40,7 @@ class User(AbstractUser,BaseModel):
     )
 
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = []
+    REQUIRED_FIELDS = ['username']
 
     class Meta:
         verbose_name = 'User'

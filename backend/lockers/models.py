@@ -2,25 +2,27 @@ from django.db import models
 from core.models import BaseModel # Assuming BaseModel provides created_at, updated_at
 
 class LockerStation(BaseModel):
+
     """
     Represents a physical parcel locker station.
     """
+
     STATUS_CHOICES = [
         ('active', 'Active'),
         ('inactive', 'Inactive'),
         ('maintenance', 'Under Maintenance'),
-        ('full', 'Full'), # Can be derived or set manually for overall station status
+        ('full', 'Full'), #
     ]
 
     name = models.CharField(
         max_length=255,
         unique=True,
-        help_text="Unique name for the locker station (e.g., 'Algiers Central Station Locker')"
+        help_text="Unique name for the locker station "
     )
     station_id = models.CharField(
         max_length=50,
         unique=True,
-        help_text="A concise, unique identifier for the station (e.g., 'ALG-001')"
+        help_text="A concise, unique identifier for the station (e.g., 'CONST-001')"
     )
 
     status = models.CharField(
@@ -29,11 +31,7 @@ class LockerStation(BaseModel):
         default='active',
         help_text="Current operational status of the station."
     )
-    description = models.TextField(
-        null=True,
-        blank=True,
-        help_text="Optional description or notes about the station."
-    )
+
     total_compartments = models.IntegerField(
         default=0,
         help_text="Total number of compartments in this station."
@@ -57,7 +55,7 @@ class HardwareDevice(BaseModel):
         ('CU', 'KR-CU (Electronic Rotary Latch Controller)'),
         ('SKB', 'UPUS-SKB (Lock Control Board)'),
         ('BILL_ACCEPTOR', 'ICT104U (Bill Acceptor)'),
-        # Add other types as needed
+
     ]
     STATUS_CHOICES = [
         ('online', 'Online'),

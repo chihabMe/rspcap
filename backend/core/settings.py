@@ -45,7 +45,10 @@ INSTALLED_APPS = [
     'phonenumber_field',
     #local apps
     'users',
-    'authentication'
+    'authentication',
+    'lockers',
+    'packages',
+    'transactions',
 ]
 
 
