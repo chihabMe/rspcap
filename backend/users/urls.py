@@ -22,5 +22,4 @@ urlpatterns = [
     path('account/delete/', views.AccountDeletionView.as_view(), name='account_delete'),
     
     # Session Management
-    path('logout/all/', views.LogoutAllSessionsView.as_view(), name='logout_all'),
 ]
