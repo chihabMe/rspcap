@@ -10,8 +10,16 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 from datetime import timedelta
-
+#import os
 from pathlib import Path
+
+import environ
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+env = environ.Env()
+environ.Env.read_env(BASE_DIR / ".env")  # ✅ load .env from project root
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,10 +29,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-gz5(pzd_dg+7p+zmbx^^8k^5=%kb#q1$ve%uztxse#wlslm3^m'
+
+SECRET_KEY = env("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env.bool("DEBUG", default=False)
 
 ALLOWED_HOSTS = []
 
@@ -49,6 +58,7 @@ INSTALLED_APPS = [
     'users',
     'authentication',
     'lockers',
+    'parcels',
     # 'packages',
     # 'transactions',
 ]
@@ -146,7 +156,7 @@ APPEND_SLASH = True
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'authentication.authentication.CookieJWTAuthentication', 
-        'rest_framework.authentication.SessionAuthentication',
+        # 'rest_framework.authentication.SessionAuthentication',
     ],
     'DEFAULT_PERMISSION_CLASSES': [
 
@@ -229,16 +239,22 @@ LOGGING = {
 }
 
 SITE_ID = 1
+SITE_DOMAIN = env("SITE_DOMAIN")
 
 
 # Email Configuration
+
+
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'  # Replace with your email provider
+EMAIL_HOST = 'smtp.resend.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'your-email@gmail.com'  # Replace with your email
-EMAIL_HOST_PASSWORD = 'your-app-password'  # Replace with your app password
-DEFAULT_FROM_EMAIL = 'Your App Name <your-email@gmail.com>'
+EMAIL_HOST_USER = 'resend'
+EMAIL_HOST_PASSWORD = env("RESEND_API_KEY")  # secure this via .env
+DEFAULT_FROM_EMAIL = env("EMAIL_FROM")
+
+
+
 
 # Password Validation
 AUTH_PASSWORD_VALIDATORS = [

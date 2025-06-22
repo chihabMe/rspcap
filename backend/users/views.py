@@ -258,41 +258,6 @@ class AccountDeletionView(APIView):
         }, status=status.HTTP_200_OK)
 
 
-class LogoutAllSessionsView(APIView):
-    """
-    Logout from all sessions/devices
-    """
-    permission_classes = [IsAuthenticated]
-    
-    def post(self, request):
-        user = request.user
-        
-        # If using session authentication, delete all sessions for this user
-        if hasattr(request, 'session'):
-            # Get all sessions and delete those belonging to this user
-            all_sessions = Session.objects.filter(expire_date__gte=timezone.now())
-            for session in all_sessions:
-                session_data = session.get_decoded()
-                if session_data.get('_auth_user_id') == str(user.id):
-                    session.delete()
-        
-        # If using JWT tokens, you would need to implement token blacklisting
-        # This depends on your JWT implementation (e.g., django-rest-framework-simplejwt)
-        # Example for SimpleJWT:
-        # try:
-        #     from rest_framework_simplejwt.tokens import RefreshToken
-        #     from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken
-        #     
-        #     # Get all refresh tokens for this user and blacklist them
-        #     tokens = RefreshToken.objects.filter(user=user)
-        #     for token in tokens:
-        #         BlacklistedToken.objects.create(token=token)
-        # except ImportError:
-        #     pass
-        
-        return Response({
-            'message': 'Logged out from all sessions successfully'
-        }, status=status.HTTP_200_OK)
 
 
 class ResendVerificationEmailView(APIView):
