@@ -134,6 +134,7 @@ class PasswordResetRequestView(APIView):
     Password reset request endpoint (sends email)
     """
     permission_classes = [AllowAny]
+    serializer_class = PasswordResetRequestSerializer
     
     def post(self, request):
         serializer = PasswordResetRequestSerializer(data=request.data)

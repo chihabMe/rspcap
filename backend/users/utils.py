@@ -89,11 +89,15 @@ def send_password_reset_email(user, reset_token):
 
     This link will expire in 1 hour.
     """
-    html_message = render_to_string('users/emails/password_reset_email.html', {
-        'user': user,
-        'reset_url': url,
-        'domain': domain,
-    })
+    try:
+        html_message = render_to_string('users/emails/password_reset_email.html', {
+            'user': user,
+            'reset_url': url,
+            'domain': domain,
+        })
+    except Exception as e:
+        logger.error(f"Failed to generate the  email template : {e}")
+        raise e
 
     try:
         send_mail(subject, message, DEFAULT_FROM, [user.email], html_message=html_message)
